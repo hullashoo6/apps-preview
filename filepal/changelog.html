@@ -50,6 +50,18 @@ pictures, empty folders, large files, disk usage, and file details (real type ve
 text unless you choose to keep it), to plain text, to JSON and to PDF (Windows fonts, tables, code,
 lists; pictures only from the Markdown file's own folder, never downloaded from the web); table of
 contents; lists of links, pictures and code blocks; front matter (YAML, read safely); statistics.</li>
+<li>Batch 6c (AI context): any Word, Excel, PowerPoint, PDF, CSV, JSON, HTML or text file to clean Markdown for AI
+assistants (HTML: scripts and styles dropped); token estimates; splitting long documents into parts that fit a
+token budget (paragraphs and code blocks kept whole where possible, optional overlap); packing a project folder
+into one Markdown file (file tree, then each text file; links never followed; build and dependency folders and
+.gitignore entries left out; .env files and keys never included; recognisable secrets replaced with
+[REDACTED]; size limits; a list of what was left out and why). New 'AI context' category in the window.</li>
+<li>Batch 6b (Office): Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) to Markdown, plain text, HTML and
+JSON (headings, paragraphs, nested and numbered lists, tables, links, bold and italic, pictures, sheets, slides
+in reading order with speaker notes); to PDF with FilePal's own basic layout; document details (properties,
+counts, macros, comments, tracked changes, embedded files); pictures extracted byte for byte; hidden document
+properties removed (author, last editor, company, manager, dates, custom properties) with the content copied
+unchanged. Crafted 'zip bomb' documents are refused before they are unpacked.</li>
 <li>Preview edition for the test website: every tool, no limits, no purchase screens, no licence checks.</li>
 <li>Fix (found in a real Claude Desktop session): FilePal's settings, history and logs moved to
 <code>%USERPROFILE%\.filepal</code>. Apps installed as Windows packages, such as Claude Desktop, get a private copy of

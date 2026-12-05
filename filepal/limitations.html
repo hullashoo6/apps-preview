@@ -22,13 +22,14 @@ from users; the app states the important ones next to each operation.</p>
 <ul>
 <li><strong>Text recognition (OCR)</strong> uses the engine built into Windows and the languages whose OCR component is
 installed (on the test laptop: English). It can make mistakes, especially with poor scans or handwriting.</li>
-<li>No video, audio, Word or PowerPoint documents (Excel only through CSV to Excel and Excel to CSV),
-HEIC/AVIF input or output, 7-Zip or RAR archives, folder watching or multi-step pipelines.</li>
+<li>No video or audio, HEIC/AVIF input or output, 7-Zip or RAR archives, folder watching or multi-step pipelines.</li>
+<li>Office: only the current formats (.docx, .xlsx, .pptx); old .doc, .xls and .ppt files, password-protected
+Office files and converting between Office formats need Word or LibreOffice, which FilePal doesn't use.</li>
 <li><strong>HEIC (iPhone photos) is not read yet.</strong> Bundled HEIC decoders (libheif/libde265) had dozens of
 security fixes in 2026 and the decode-only Python package is discontinued; the planned route is
 Windows' own HEIF codec, which needs Microsoft's HEVC Video Extensions (not on the test laptop).</li>
-<li>Document to text or Markdown covers PDFs (text, OCR, PDF to Word) and Markdown files; Word, Excel and
-PowerPoint to Markdown or text are not built yet.</li>
+<li>Document to text or Markdown covers PDFs (text, OCR, PDF to Word), Markdown files and Word, Excel and
+PowerPoint files.</li>
 <li>Password-protected PDFs are refused by other PDF tools; 'Remove a PDF password' unlocks a copy when you
 know the password. If the author restricted printing, copying or editing, removing the protection
 needs the permissions password, not just the open password.</li>
@@ -69,6 +70,20 @@ the same script limits as for images apply. Flattened forms draw the values with
 so characters outside Western European letters are refused when flattening (filling still works).</li>
 <li><strong>PDF operations</strong> keep page content and links, but digital signatures stop being valid and form
 fields, bookmarks or accessibility tags may not carry over; FilePal warns when it finds them.</li>
+<li><strong>Office conversions</strong> keep the words and structure (headings, lists, tables, links, bold and italic, pictures,
+slides and notes), not the look: fonts, colours, page layout, headers and footers, footnotes, comments, text
+boxes and charts are left out (charts show as [Chart], text boxes are counted in a warning). Excel values are
+as last saved: formulas that were never calculated come out empty. Office to PDF uses FilePal's own simple
+layout; for an exact copy, print to PDF from Office. Pictures in EMF/WMF drawing formats are left out of PDFs.</li>
+<li><strong>Removing Office properties</strong> cleans the document properties and the package's internal dates, not the
+content: comments and tracked changes keep their authors' names (FilePal warns when it finds them).</li>
+<li><strong>Token counts are estimates</strong> (about 4 characters or 3/4 of a word per token; one per Chinese, Japanese or
+Korean character). FilePal bundles no AI model's tokenizer, so real counts differ by model; splitting uses the
+same estimate.</li>
+<li><strong>Packing a folder for AI</strong> follows common .gitignore patterns (not every rule of git's own matcher) and
+recognises common secret formats (private keys, AWS, GitHub, Slack and Google keys, 'sk-' API keys, password and
+token assignments, passwords in web addresses), not every secret: check the packed file before sharing it. It
+can also hide harmless values that look like secrets.</li>
 <li><strong>Markdown:</strong> HTML inside a Markdown file is shown as text unless you choose to keep it (FilePal then
 warns). Markdown to PDF uses only pictures in the Markdown file's own folder; web pictures aren't
 downloaded, and FilePal says how many were left out. Very long code lines wrap.</li>
