@@ -50,6 +50,16 @@ pictures, empty folders, large files, disk usage, and file details (real type ve
 text unless you choose to keep it), to plain text, to JSON and to PDF (Windows fonts, tables, code,
 lists; pictures only from the Markdown file's own folder, never downloaded from the web); table of
 contents; lists of links, pictures and code blocks; front matter (YAML, read safely); statistics.</li>
+<li>Preview edition for the test website: every tool, no limits, no purchase screens, no licence checks.</li>
+<li>Fix (found in a real Claude Desktop session): FilePal's settings, history and logs moved to
+<code>%USERPROFILE%\.filepal</code>. Apps installed as Windows packages, such as Claude Desktop, get a private copy of
+AppData for the programs they start, so an AI agent could read out-of-date approved folders. Settings and
+history are copied over once (never from such a copy); the Store version keeps its own package data. Agents
+and the command line no longer write the settings file at all.</li>
+<li>Window: operation titles in bold above their descriptions, natural wording (&quot;1 operation works&quot;),
+clearly visible radio buttons in both themes, and the result line shown in colour (the words say it too).</li>
+<li>Extract an archive no longer lists 7-Zip and RAR among the formats it reads; they are refused up front with
+a message naming the format.</li>
 <li>Security fix: passwords and keys typed into options were kept in the job history file; they are
 now hidden everywhere outside the running job (history, plans shown to agents, saved presets).</li>
 </ul>

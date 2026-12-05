@@ -56,3 +56,16 @@ footer.site { border-top: 1px solid var(--line); padding: 24px 0 40px; color: va
 footer.site ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 16px; flex-wrap: wrap; }
 .tag { display: inline-block; font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--text); margin-right: 4px; }
 @media (max-width: 640px) { html { font-size: 16px; } th, td { padding: 8px; } header.site .wrap { flex-direction: column; align-items: flex-start; } }
+/* Small screens: long names, commands and checksums wrap instead of widening the page (audit 5 Dec 2026). */
+code { overflow-wrap: anywhere; }
+pre.hash { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; }
+.quick { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+@media (max-width: 700px) {
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack { background: transparent; }
+  table.stack tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; padding: 6px 12px; }
+  table.stack td { border: 0; padding: 4px 0; }
+  table.stack td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+}
