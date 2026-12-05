@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilePal changes (preview)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Test builds of apps by Beyond Enterprises. Free while testing.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="34" height="34">Apps in testing</a>
+<nav class="main" aria-label="Main"><ul><li><a href="../filepal/index.html">Download</a></li><li><a href="../filepal/tools.html">All tools</a></li><li><a href="../filepal/changelog.html" aria-current="page">What&#x27;s new</a></li><li><a href="../filepal/limitations.html">Known limitations</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>What's new in FilePal</h1><h2>0.1.0 (not released)</h2>
+<p>First version.</p>
+<p>Added after the first release candidate (both not yet in a verified installer build):</p>
+<ul>
+<li>Batch 1: 45 text, data, file and generator operations and 64 named tools (case conversion, sort
+and de-duplicate lines, encode/decode, extract and mask, compare, statistics, checksums lists,
+lorem ipsum, UUIDs, passwords).</li>
+<li>Batch 2 (images): GIF, BMP and TIFF read and written by convert, resize, crop, rotate and the new
+edits (compress and metadata removal stay JPEG/PNG/WebP); brightness, contrast,
+saturation, sharpen, blur and black and white; borders, padding and make square; exact sizes with
+12 social media presets; text and logo watermarks (corner, centre or repeating); favicon set
+(ICO, PNG icons, manifest, HTML tags); main colours (palette); image details and EXIF/GPS report;
+placeholder and social sharing (Open Graph) image generators. Options can now name a file (such
+as a logo), checked like any input, including agents' approved folders.</li>
+<li>Batch 3 (PDF, no rendering): delete and duplicate pages; PDF details and page count; edit or
+remove metadata; repair; extract images (JPEG copied byte for byte); compare text; add and list
+bookmarks; compress (text checked identical afterwards); password protection with AES-256 and
+permissions, and removing a password you know (the author's restrictions need the permissions
+password); text and logo watermarks, page numbers, headers and footers, added text; list, fill
+and flatten forms. Images to PDF also takes GIF, BMP and TIFF.</li>
+<li>Batch 4 (PDF rendering and OCR): PDF to JPG/PNG; Windows' built-in text recognition (OCR) to make
+scanned PDFs searchable, and scanned PDF or image to text; PDF to Word (text, paragraphs, headings,
+pictures; scans recognised); real redaction of words, personal details or areas (affected pages
+become pictures so nothing underneath survives, then get searchable text back), finding personal
+details, and checking a redacted PDF for text hidden under black boxes; highlights, sticky notes,
+text boxes and rectangles as PDF comments.</li>
+<li>Batch 5 (files and data): create ZIPs from files or whole folders; extract ZIP, TAR and .gz/.bz2/.xz
+safely into a new folder; renamed copies with prefix, suffix, find and replace or a new extension, and
+a preview; CSV to Excel and Excel to CSV; XML to JSON and back; reports of duplicate files, similar
+pictures, empty folders, large files, disk usage, and file details (real type versus extension).</li>
+<li>Batch 6a (Markdown): Markdown to HTML (headings get link anchors; HTML inside the Markdown is shown as
+text unless you choose to keep it), to plain text, to JSON and to PDF (Windows fonts, tables, code,
+lists; pictures only from the Markdown file's own folder, never downloaded from the web); table of
+contents; lists of links, pictures and code blocks; front matter (YAML, read safely); statistics.</li>
+<li>Security fix: passwords and keys typed into options were kept in the job history file; they are
+now hidden everywhere outside the running job (history, plans shown to agents, saved presets).</li>
+</ul>
+<p>First release candidate (commit f8b2e8c):</p>
+<ul>
+<li>21 operations: images (convert, resize, compress, compress to size, crop, rotate/flip, remove
+metadata), PDF (merge, split, extract pages, reorder, rotate, extract text, images to PDF),
+text and data (CSV to JSON, JSON to CSV, format JSON, check JSON, fix encoding and line endings),
+files (checksums, rename copies).</li>
+<li>Safety: originals never changed; results validated by an independent reader and saved
+atomically with new names; rollback on failure; per-file results.</li>
+<li>Desktop app: drag and drop, operation search, generated option forms, presets, recent jobs,
+light/dark themes, keyboard shortcuts, accessible names on every control.</li>
+<li>Command line with JSON output and stable exit codes; MCP server (stdio) for AI agents,
+limited to user-approved folders.</li>
+<li>Free plan: every operation, 10 files per job, 20 files a day. Pro licensing prepared (test mode;
+not on sale).</li>
+<li>Windows installer (per user, no admin) and Microsoft Store package.</li>
+</ul>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>&copy; 2026 Beyond Enterprises. Test builds: free while testing, no payment. Names may change before release.</div>
+<ul><li><a href="https://github.com/hullashoo6/apps-preview/issues">Feedback</a></li></ul>
+</div></footer>
+</body>
+</html>

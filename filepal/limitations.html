@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilePal known limitations (preview)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Test builds of apps by Beyond Enterprises. Free while testing.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/icon.png" alt="" width="34" height="34">Apps in testing</a>
+<nav class="main" aria-label="Main"><ul><li><a href="../filepal/index.html">Download</a></li><li><a href="../filepal/tools.html">All tools</a></li><li><a href="../filepal/changelog.html">What&#x27;s new</a></li><li><a href="../filepal/limitations.html" aria-current="page">Known limitations</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Known limitations</h1><p><strong>In plain words:</strong> what FilePal 0.1 does not do, or does with a catch. Nothing here is hidden
+from users; the app states the important ones next to each operation.</p>
+<h2>Not included</h2>
+<ul>
+<li><strong>Text recognition (OCR)</strong> uses the engine built into Windows and the languages whose OCR component is
+installed (on the test laptop: English). It can make mistakes, especially with poor scans or handwriting.</li>
+<li>No video, audio, Word or PowerPoint documents (Excel only through CSV to Excel and Excel to CSV),
+HEIC/AVIF input or output, 7-Zip or RAR archives, folder watching or multi-step pipelines.</li>
+<li><strong>HEIC (iPhone photos) is not read yet.</strong> Bundled HEIC decoders (libheif/libde265) had dozens of
+security fixes in 2026 and the decode-only Python package is discontinued; the planned route is
+Windows' own HEIF codec, which needs Microsoft's HEVC Video Extensions (not on the test laptop).</li>
+<li>Document to text or Markdown covers PDFs (text, OCR, PDF to Word) and Markdown files; Word, Excel and
+PowerPoint to Markdown or text are not built yet.</li>
+<li>Password-protected PDFs are refused by other PDF tools; 'Remove a PDF password' unlocks a copy when you
+know the password. If the author restricted printing, copying or editing, removing the protection
+needs the permissions password, not just the open password.</li>
+<li>Windows only. macOS and Linux are untested and no packages are built.</li>
+</ul>
+<h2>Behaviour to know about</h2>
+<ul>
+<li><strong>Cancel and timeouts are cooperative.</strong> Cancel stops after the current file (measured: about
+0.03 s between files during a batch); a single huge file is not interrupted midway.</li>
+<li><strong>Animated images:</strong> only the first frame is converted (stated in the operation's description).</li>
+<li><strong>GIF output</strong> keeps at most 256 colours and no partial transparency (soft edges become clear or
+solid); FilePal warns when colours are reduced. <strong>BMP output</strong> has no transparency (filled with
+the background colour, as for JPEG). Multi-page TIFFs: only the first page is used.</li>
+<li><strong>Text on images</strong> (watermarks, placeholder and sharing images) uses fonts installed with Windows.
+Hindi and other Indian scripts, Arabic, Hebrew and Thai are refused, not drawn wrongly: they need a
+text-shaping engine this build doesn't include. Characters missing from the chosen font are named.</li>
+<li><strong>Black-and-white results</strong> drop a colour (RGB) profile, since it can't describe a grey image.</li>
+<li><strong>PDF compression</strong> re-saves photos as JPEG at the chosen resolution; pictures with transparency or
+unusual colour modes are left as they are. FilePal checks the text is identical afterwards.</li>
+<li><strong>PDF permissions</strong> (no printing/copying) are honoured by standard readers, but some programs ignore
+them; only the open password is real protection.</li>
+<li><strong>PDF comparison</strong> compares text only; changes to pictures or layout aren't detected.</li>
+<li><strong>Redaction</strong> turns each affected page into a picture (so nothing under the boxes survives); links, form
+fields and exact fonts on those pages are lost, and their text comes back only through OCR. Words are
+found in the PDF's text, so scanned pages must be made searchable first. Personal-detail detection checks
+check digits where they exist but can miss unusual formats; review the result before sharing.</li>
+<li><strong>PDF to Word</strong> keeps text, paragraphs, larger text as headings, and pictures; not columns, tables, exact
+positions or fonts.</li>
+<li><strong>Archives:</strong> ZIP and TAR (and .gz, .bz2, .xz) only; 7-Zip and RAR aren't opened. Password ZIPs use the classic
+ZIP encryption only (AES-encrypted ZIPs are refused with a message). Links and devices inside archives are
+skipped; archives that unpack to more than 8 GB, or expand suspiciously, are stopped.</li>
+<li><strong>Folder reports</strong> never follow links or junctions and never delete anything. Similar-picture detection can
+group pictures that only look alike; check before deleting.</li>
+<li><strong>Excel to CSV</strong> keeps values only; formulas that were never calculated (files made by programs, not saved
+in Excel) come out empty, and FilePal says so. Old .xls files aren't supported.</li>
+<li><strong>Text added to PDFs</strong> (watermarks, numbers, headers) embeds a subset of the chosen Windows font;
+the same script limits as for images apply. Flattened forms draw the values with the form's own font,
+so characters outside Western European letters are refused when flattening (filling still works).</li>
+<li><strong>PDF operations</strong> keep page content and links, but digital signatures stop being valid and form
+fields, bookmarks or accessibility tags may not carry over; FilePal warns when it finds them.</li>
+<li><strong>Markdown:</strong> HTML inside a Markdown file is shown as text unless you choose to keep it (FilePal then
+warns). Markdown to PDF uses only pictures in the Markdown file's own folder; web pictures aren't
+downloaded, and FilePal says how many were left out. Very long code lines wrap.</li>
+<li><strong>Images to PDF</strong> gives wide pictures a landscape page and never enlarges small pictures.</li>
+<li><strong>JSON to CSV</strong> accepts a list of flat records only; nested data is refused with the field named.</li>
+<li><strong>Text encodings are never guessed:</strong> a non-UTF-8 file needs its encoding chosen.</li>
+<li><strong>&quot;Final newline&quot;</strong> also removes extra blank lines at the end of a text file.</li>
+<li><strong>Memory:</strong> a 48-megapixel image peaked at about 560 MB on the test laptop; the 120-megapixel
+limit keeps the worst case around 1.5 GB.</li>
+<li><strong>The free-plan counter</strong> is stored locally and resets daily; it is a fair-use measure, not
+copy protection.</li>
+<li><strong>Atomic saving</strong> is guaranteed within one drive; results are always written in their destination
+folder first.</li>
+</ul>
+<h2>Distribution</h2>
+<ul>
+<li>The direct-download installer is <strong>unsigned</strong>: Windows SmartScreen shows a warning. The Microsoft
+Store route avoids this (Microsoft signs the package); it needs the owner's Store reservation.</li>
+<li>No automatic updates outside the Store.</li>
+<li>Pro cannot be bought yet (no Dodo product configured); activation is disabled with an explanation.</li>
+</ul>
+<h2>Not yet verified</h2>
+<ul>
+<li>Claude Code. A real Claude Desktop session worked once (5 Dec 2026), but showed that when Claude
+Desktop's Windows package starts FilePal, Windows keeps FilePal's settings and history in Claude's
+private package folder; changes made in FilePal's window may not reach Claude until this is fixed.</li>
+<li>Screen-reader use with NVDA or Narrator by a person (accessible names and roles are verified by
+automated tests; a human pass is still needed).</li>
+<li>Display scaling above 100% on real hardware, and Windows 10.</li>
+<li>Store certification.</li>
+</ul>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>&copy; 2026 Beyond Enterprises. Test builds: free while testing, no payment. Names may change before release.</div>
+<ul><li><a href="https://github.com/hullashoo6/apps-preview/issues">Feedback</a></li></ul>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* FilePal website. Original design; no external fonts, scripts or trackers. */
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --text: #1d1d1b; --muted: #55534e; --line: #dedbd4;
+  --accent: #1f6f5c; --accent-text: #ffffff; --accent-soft: #e3efea; --code: #efede8;
+  --radius: 12px; --max: 1080px;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1c1b; --surface: #242624; --text: #ecebe7; --muted: #b3b1ab; --line: #3a3d3a;
+          --accent: #4fb39a; --accent-text: #0d1411; --accent-soft: #24332e; --code: #2d302d; }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); line-height: 1.6; font-size: 17px; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; }
+.skip:focus { left: 8px; z-index: 10; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+header.site { border-bottom: 1px solid var(--line); background: var(--surface); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+nav.main { min-width: 0; }
+nav.main ul { list-style: none; display: flex; gap: 6px 18px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav.main a { color: var(--text); text-decoration: none; }
+nav.main a[aria-current="page"], nav.main a:hover { color: var(--accent); text-decoration: underline; }
+main { padding: 32px 0 56px; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.2; margin: 0.2em 0 0.4em; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 1.8em 0 0.5em; }
+h3 { font-size: 1.15rem; margin: 1.2em 0 0.3em; }
+p.lead { font-size: 1.2rem; color: var(--muted); max-width: 46em; }
+.muted { color: var(--muted); }
+.note { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 18px; }
+.button { display: inline-block; background: var(--accent); color: var(--accent-text); padding: 12px 22px; border-radius: 10px;
+          font-weight: 600; text-decoration: none; }
+.button.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card h3 { margin-top: 0; }
+figure { margin: 24px 0; }
+figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+figcaption { color: var(--muted); font-size: .92rem; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--code); }
+code, pre { background: var(--code); border-radius: 6px; font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; }
+code { padding: 1px 5px; }
+pre { padding: 12px 14px; overflow-x: auto; }
+ol.steps li { margin-bottom: .5em; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 18px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; }
+footer.site { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .92rem; }
+footer.site ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 16px; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--text); margin-right: 4px; }
+@media (max-width: 640px) { html { font-size: 16px; } th, td { padding: 8px; } header.site .wrap { flex-direction: column; align-items: flex-start; } }
